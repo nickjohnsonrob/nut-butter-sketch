@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spread Sheet — Honest reviews of nut butters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#f6f1e8;color:#1a1a1a;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:48px 32px}
+  header{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:24px;border-bottom:2px solid #1a1a1a;margin-bottom:48px}
+  .logo{font-family:'Fraunces',serif;font-weight:900;font-size:42px;letter-spacing:-.02em;line-height:1}
+  .logo small{display:block;font-family:'Inter',sans-serif;font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8a7e64;margin-top:6px}
+  nav a{font-size:13px;color:#1a1a1a;text-decoration:none;margin-left:28px;font-weight:500;letter-spacing:.02em}
+  nav a.on{font-weight:700;border-bottom:2px solid #1a1a1a;padding-bottom:2px}
+  .lede{font-family:'Fraunces',serif;font-size:clamp(36px,5vw,64px);font-weight:800;line-height:1.02;letter-spacing:-.025em;margin-bottom:16px}
+  .lede em{font-style:italic;font-weight:400;color:#b3541e}
+  .sub{font-size:17px;color:#5a4f3c;max-width:680px;margin-bottom:48px}
+  .filterbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;align-items:center}
+  .chip{font-size:13px;padding:7px 14px;border:1px solid #1a1a1a;border-radius:999px;background:transparent;cursor:pointer;font-weight:500;transition:all .15s;font-family:inherit;color:#1a1a1a}
+  .chip:hover{background:#1a1a1a;color:#f6f1e8}
+  .chip.on{background:#1a1a1a;color:#f6f1e8}
+  .sort{margin-left:auto;font-size:13px;color:#5a4f3c;display:flex;align-items:center;gap:8px}
+  .sort select{font-family:inherit;font-size:13px;padding:6px 10px;border:1px solid #1a1a1a;border-radius:6px;background:#f6f1e8;cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:28px}
+  .card{background:#fff;border:1px solid #d9cfb8;border-radius:14px;padding:24px;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative}
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 36px -16px rgba(0,0,0,.25)}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+  .brand{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a7e64;font-weight:600}
+  .score{font-family:'Fraunces',serif;font-weight:900;font-size:46px;line-height:1;letter-spacing:-.02em}
+  .score::after{content:"/5";font-size:16px;color:#8a7e64;font-weight:400;margin-left:2px}
+  .score.hi{color:#2d6a4f}
+  .score.mid{color:#b3541e}
+  .score.lo{color:#9d0208}
+  .name{font-family:'Fraunces',serif;font-weight:800;font-size:24px;line-height:1.1;letter-spacing:-.015em;margin-bottom:6px}
+  .flavor-line{font-size:13px;color:#5a4f3c;margin-bottom:16px;font-style:italic}
+  .quote{font-family:'Fraunces',serif;font-size:17px;line-height:1.45;color:#1a1a1a;border-left:3px solid #b3541e;padding-left:14px;margin:16px 0;font-style:italic}
+  .verdict{font-size:13.5px;color:#5a4f3c;margin-bottom:16px}
+  .meta-row{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:#8a7e64;padding-top:14px;border-top:1px solid #ece4d0;letter-spacing:.04em}
+  .meta-row span{font-weight:600;color:#1a1a1a}
+  .badge{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:#1a1a1a;color:#f6f1e8;padding:3px 8px;border-radius:3px;margin-left:8px;vertical-align:middle;font-weight:600}
+  .badge.hi{background:#2d6a4f}
+  .badge.lo{background:#9d0208}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:#1a1a1a;color:#f6f1e8;padding:12px 20px;border-radius:8px;font-size:13.5px;opacity:0;transition:all .3s;pointer-events:none;z-index:100}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Spread Sheet<small>An index of nut butters, graded without mercy</small></div>
+    <nav>
+      <a class="on" href="#">Reviews</a>
+      <a href="#">Methodology</a>
+      <a href="#">Hall of Shame</a>
+      <a href="#">Hall of Fame</a>
+    </nav>
+  </header>
+
+  <h1 class="lede">Eight jars. One woman. <em>Zero dignity.</em></h1>
+  <p class="sub">A ranked, merciless accounting of every nut butter that crossed my countertop this quarter. Spoon-fidelity is non-negotiable. Palm-oil sinners will be named.</p>
+
+  <div class="filterbar">
+    <button class="chip on" data-f="all">All butters</button>
+    <button class="chip" data-f="almond">Almond</button>
+    <button class="chip" data-f="peanut">Peanut</button>
+    <button class="chip" data-f="cashew">Cashew</button>
+    <button class="chip" data-f="hazelnut">Hazelnut</button>
+    <button class="chip" data-f="walnut">Walnut</button>
+    <button class="chip" data-f="pistachio">Pistachio</button>
+    <button class="chip" data-f="sunflower">Sunflower (alt)</button>
+    <div class="sort">Sort by:
+      <select id="sort">
+        <option value="score">Editor score</option>
+        <option value="protein">Protein per serving</option>
+        <option value="sugar">Lowest sugar</option>
+        <option value="price">Price (low → high)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const data = [
+  {brand:"Santa Cruz", name:"Organic Creamy Almond", flavor:"Almond", score:4.6, class:"hi",
+    quote:"Tastes like someone roasted the almonds in a sunbeam. Silky without being cloying. The only almond butter my roommate hasn't stolen.",
+    verdict:"The platonic ideal of a mid-tier almond butter. No palm oil, no surprises, no chalky aftertaste. Pours like a confession.",
+    protein:7, sugar:2, price:9.99, badge:["hi","Editor's Pick"],
+    meta:{origin:"California", texture:"Smooth", sweetener:"None"}},
+  {brand:"Trader Joe's", name:"Crunchy Peanut Butter (Unsalted)", flavor:"Peanut", score:4.8, class:"hi",
+    quote:"The People's Peanut. Cheap, honest, and shows up. Will not impress your in-laws. Will not let you down at 2am with a spoon.",
+    verdict:"The base rate against which all other peanut butters should be judged. Skimp salt and you enter the danger zone — TJ's does not.",
+    protein:8, sugar:3, price:3.49, badge:["hi","Hall of Fame"],
+    meta:{origin:"Blended USA", texture:"Crunchy", sweetener:"None"}},
+  {brand:"Justin\'s", name:"Classic Almond Butter", flavor:"Almond", score:3.9, class:"mid",
+    quote:"A reliable date. Brings flowers. Tells the same story twice. You keep seeing it because it's on every shelf.",
+    verdict:"Not bad. Not transcendent. The squeezy packet is a genuine technological achievement for hikers and people who eat in their cars.",
+    protein:6, sugar:3, price:12.99, badge:["mid",""],
+    meta:{origin:"Colorado", texture:"Smooth", sweetener:"Cane sugar"}},
+  {brand:"Fix & Fogg", name:"Coffee & Maple Peanut Butter", flavor:"Peanut", score:3.4, class:"mid",
+    quote:"It is 7am and you are applying this to toast like it's medicine. The maple is doing a lot of work the peanut isn't.",
+    verdict:"A novelty that earns its novelty. The coffee bitterness is real — not a rumor. Best consumed before noon or you will not sleep.",
+    protein:7, sugar:5, price:14.50, badge:["mid",""],
+    meta:{origin:"New Zealand", texture:"Smooth", sweetener:"Maple syrup"}},
+  {brand:"Nut + Zo", name:"Cashew Butter with Sea Salt", flavor:"Cashew", score:4.2, class:"hi",
+    quote:"Silken. Almost dessert-like, in the way a good pudding is dessert-like. My cat tried to eat the jar.",
+    verdict:"Cashew butter is a trap when it's bad — chalky, gluey, sad. This one escapes the trap. Worth the ten bucks, worth the eye-roll at the grocery store.",
+    protein:5, sugar:2, price:11.99, badge:["hi",""],
+    meta:{origin:"USA", texture:"Smooth", sweetener:"None"}},
+  {brand:"Hazelnut Heaven", name:"Chocolate Hazelnut Spread", flavor:"Hazelnut", score:2.1, class:"lo",
+    quote:"This is frosting. With a marketing degree. Calling it 'spread' is a courtesy we extend to adults.",
+    verdict:"Palm oil. 21g sugar per two-tablespoon serving. A Nutella clone with delusions of wellness. Your dentist thanks you for your service.",
+    protein:2, sugar:21, price:7.49, badge:["lo","Hall of Shame"],
+    meta:{origin:"Italy", texture:"Smooth", sweetener:"Cane sugar"}},
+  {brand:"Georgia Grinders", name:"Pistachio Butter", flavor:"Pistachio", score:4.4, class:"hi",
+    quote:"Bright green. Sinfully expensive. Tastes like the pistachio ice cream you had at the Italian place when you were eleven.",
+    verdict:"Fifteen dollars for a small jar of green that you will ration like it's truffle. You will ration like it's truffle. Worth every penny.",
+    protein:6, sugar:2, price:15.99, badge:["hi",""],
+    meta:{origin:"Georgia, USA", texture:"Smooth", sweetener:"None"}},
+  {brand:"SunButter", name:"Organic Sunflower Butter", flavor:"Sunflower", score:3.7, class:"mid",
+    quote:"The designated driver of nut butters. Not exciting, won't get you kicked out of any school.",
+    verdict:"A genuine lifeline for nut-free households and people who turn into a balloon around peanuts. The natural-separation anxiety is real; stir, then stir again.",
+    protein:7, sugar:3, price:8.49, badge:["mid","Nut-Free"],
+    meta:{origin:"USA", texture:"Smooth", sweetener:"None"}},
+  {brand:"365 by Whole Foods", name:"Walnut Butter", flavor:"Walnut", score:2.6, class:"lo",
+    quote:"Tastes like a forest smells. Bitter, tannic, and a little smug about itself. The whole grain bread of nut butters.",
+    verdict:"Walnuts don't want to be butter. They fight you the whole way. This is technically a product; I am not sure it is technically food.",
+    protein:5, sugar:1, price:13.99, badge:["lo",""],
+    meta:{origin:"California", texture:"Slightly grainy", sweetener:"None"}},
+  {brand:"Crazy Richard\'s", name:"100% Peanuts, Smooth", flavor:"Peanut", score:4.7, class:"hi",
+    quote:"One ingredient. Does the one ingredient well. The chef's-kiss minimalist gesture of nut butter.",
+    verdict:"If you can read an ingredient list and you read 'peanuts,' you already know what this is. The fact that it's also good is the kicker.",
+    protein:8, sugar:1, price:6.99, badge:["hi","Cleanest Label"],
+    meta:{origin:"USA", texture:"Smooth", sweetener:"None"}}
+];
+
+const grid = document.getElementById('grid');
+const toast = document.getElementById('toast');
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),1800);
+}
+
+function badgeHTML(b){
+  if(!b[1]) return '';
+  return `<span class="badge ${b[0]}">${b[1]}</span>`;
+}
+
+function render(filter='all', sort='score'){
+  let list = data.filter(d => filter==='all' ? true : d.flavor.toLowerCase()===filter);
+  list.sort((a,b)=>{
+    if(sort==='score') return b.score-a.score;
+    if(sort==='protein') return b.protein-a.protein;
+    if(sort==='sugar') return a.sugar-b.sugar;
+    if(sort==='price') return a.price-b.price;
+  });
+  grid.innerHTML = list.map(d => `
+    <article class="card" data-flavor="${d.flavor.toLowerCase()}">
+      <div class="card-top">
+        <div>
+          <div class="brand">${d.brand}</div>
+        </div>
+        <div class="score ${d.class}">${d.score.toFixed(1)}${badgeHTML(d.badge)}</div>
+      </div>
+      <h2 class="name">${d.name}</h2>
+      <div class="flavor-line">${d.flavor} butter · ${d.meta.texture}</div>
+      <blockquote class="quote">"${d.quote}"</blockquote>
+      <p class="verdict">${d.verdict}</p>
+      <div class="meta-row">
+        <span>${d.protein}g</span> protein ·
+        <span>${d.sugar}g</span> sugar ·
+        <span>$${d.price.toFixed(2)}</span> ·
+        ${d.meta.origin}
+      </div>
+    </article>
+  `).join('');
+  // click handlers
+  grid.querySelectorAll('.card').forEach((c,i)=>{
+    c.addEventListener('click',()=>{
+      const item = list[Array.from(grid.children).indexOf(c)];
+      showToast(`Added "${item.name}" to your grocery shame-list`);
+    });
+  });
+}
+
+document.querySelectorAll('.chip').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    render(b.dataset.f, document.getElementById('sort').value);
+  });
+});
+
+document.getElementById('sort').addEventListener('change',e=>{
+  const active = document.querySelector('.chip.on');
+  render(active.dataset.f, e.target.value);
+});
+
+render();
+</script>
+</body>
+</html>

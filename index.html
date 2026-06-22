@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nut Butter Comparison — Three Takes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,800;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#faf7f2;color:#1a1a1a;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px}
+  .wrap{max-width:880px;width:100%}
+  header{text-align:center;margin-bottom:48px}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#8a7e64;font-weight:600;margin-bottom:16px}
+  h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(40px,7vw,72px);line-height:1.02;letter-spacing:-.03em;margin-bottom:12px}
+  h1 em{font-style:italic;font-weight:400;color:#b3541e}
+  .lede{font-size:18px;color:#5a4f3c;max-width:540px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
+  @media (min-width:720px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .card{display:block;background:#fff;border:1px solid #e5dccb;border-radius:18px;padding:28px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-4px);box-shadow:0 20px 50px -20px rgba(0,0,0,.2);border-color:#1a1a1a}
+  .card .num{font-family:'Fraunces',serif;font-weight:900;font-size:14px;color:#b3541e;letter-spacing:.05em}
+  .card h2{font-family:'Fraunces',serif;font-weight:800;font-size:24px;letter-spacing:-.015em;line-height:1.1;margin:6px 0 4px}
+  .card .vibe{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a7e64;font-weight:600;margin-bottom:14px}
+  .card p{font-size:14px;color:#5a4f3c;margin-bottom:18px}
+  .card .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;letter-spacing:.04em;color:#8a7e64;padding-top:14px;border-top:1px solid #f0e8d8;text-transform:uppercase;font-weight:600}
+  .card .meta span{background:#faf7f2;padding:3px 8px;border-radius:99px}
+  .card .arrow{position:absolute;top:20px;right:20px;font-size:18px;color:#b3541e;transition:transform .2s}
+  .card:hover .arrow{transform:translateX(4px)}
+  footer{text-align:center;margin-top:56px;font-size:13px;color:#8a7e64;line-height:1.7}
+  footer a{color:#1a1a1a;text-decoration:none;border-bottom:1px solid #b3541e}
+  footer strong{color:#1a1a1a}
+  .hall{background:#fff;border:1px solid #e5dccb;border-radius:14px;padding:20px;margin-top:32px;font-size:14px;color:#5a4f3c}
+  .hall h3{font-family:'Fraunces',serif;font-weight:800;font-size:18px;color:#1a1a1a;margin-bottom:10px}
+  .hall ul{list-style:none;display:grid;grid-template-columns:1fr;gap:6px}
+  @media (min-width:720px){.hall ul{grid-template-columns:repeat(2,1fr)}}
+  .hall li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #f5efdf}
+  .hall li:last-child{border-bottom:none}
+  .hall li strong{color:#1a1a1a;font-weight:600}
+  .hall .shame{color:#9d0208}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Ten jars · Three directions · Zero palm oil (mostly)</div>
+    <h1>How to compare nut <em>butters</em></h1>
+    <p class="lede">Same dataset, three different design philosophies. Pick your favorite — or argue about it in the group chat.</p>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="./001-editorial-reviews/">
+      <span class="arrow">→</span>
+      <div class="num">01 · EDITORIAL</div>
+      <h2>Spread Sheet</h2>
+      <div class="vibe">Food magazine</div>
+      <p>Each jar gets a score, a pull-quote, and a verdict. Like a Letterboxd for nut butters.</p>
+      <div class="meta"><span>Cards</span><span>Filter</span><span>Sort</span></div>
+    </a>
+    <a class="card" href="./002-nutritional-dossier/">
+      <span class="arrow">→</span>
+      <div class="num">02 · DOSSIER</div>
+      <h2>Spread//Dossier</h2>
+      <div class="vibe">Spy briefing</div>
+      <p>Sortable intel report. Click any row for the full field file. Grep bar actually works.</p>
+      <div class="meta"><span>Table</span><span>Search</span><span>Sort</span></div>
+    </a>
+    <a class="card" href="./003-tinder-for-spreads/">
+      <span class="arrow">→</span>
+      <div class="num">03 · TINDER</div>
+      <h2>Spreadr</h2>
+      <div class="vibe">Dating app</div>
+      <p>Swipe right on jars you'd take home. End-of-deck match modal with prices.</p>
+      <div class="meta"><span>Cards</span><span>Swipe</span><span>Match</span></div>
+    </a>
+  </div>
+
+  <div class="hall">
+    <h3>The Verdicts (because you scrolled here)</h3>
+    <ul>
+      <li><span><strong>Trader Joe's Crunchy PB</strong> · $3.49</span> <span>4.8 ★ Hall of Fame</span></li>
+      <li><span><strong>Crazy Richard's 100% Peanuts</strong> · $6.99</span> <span>4.7 ★ Cleanest Label</span></li>
+      <li><span><strong>Santa Cruz Creamy Almond</strong> · $9.99</span> <span>4.6 ★ Editor's Pick</span></li>
+      <li><span><strong>Georgia Grinders Pistachio</strong> · $15.99</span> <span>4.4 ★ Hoard-grade</span></li>
+      <li class="shame"><span><strong>Hazelnut Heaven Choco</strong> · $7.49</span> <span>2.1 ★ Palm Oil · 21g sugar</span></li>
+    </ul>
+  </div>
+
+  <footer>
+    Built as a <strong>3-variant sketch</strong> · real nutritional data · all vanilla HTML<br>
+    <a href="https://github.com/nickjohnsonrob/nut-butter-sketch">Source on GitHub</a>
+  </footer>
+</div>
+</body>
+</html>

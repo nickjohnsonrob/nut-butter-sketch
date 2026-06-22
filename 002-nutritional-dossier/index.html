@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPREAD//DOSSIER — Field Reports from the Nut Butter Theater</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Space Grotesk',sans-serif;background:#0a0a0a;color:#e8e6df;line-height:1.5;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent 0,transparent 3px,rgba(255,255,255,.012) 3px,rgba(255,255,255,.012) 4px);pointer-events:none;z-index:1}
+  .wrap{max-width:1320px;margin:0 auto;padding:32px 24px;position:relative;z-index:2}
+  header{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid #2a2a2a;padding-bottom:18px;margin-bottom:28px;font-family:'JetBrains Mono',monospace}
+  .logo{font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:#f5b400;font-weight:700}
+  .logo span{color:#e8e6df}
+  .stamp{font-size:10.5px;color:#7a7a7a;letter-spacing:.18em;text-align:right}
+  .stamp strong{color:#ff5b3e;display:block;font-size:11px}
+  .search{margin-bottom:24px;display:flex;gap:12px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#7a7a7a}
+  .search input{flex:1;background:#161616;border:1px solid #2a2a2a;color:#e8e6df;padding:12px 16px;font-family:inherit;font-size:13px;border-radius:4px;outline:none}
+  .search input:focus{border-color:#f5b400}
+  .legend{font-size:10.5px;letter-spacing:.15em;display:flex;gap:18px}
+  .legend i{display:inline-block;width:9px;height:9px;background:#f5b400;margin-right:6px;vertical-align:middle;border-radius:50%}
+  .legend .g{background:#3ddc97}
+  .legend .r{background:#ff5b3e}
+  table{width:100%;border-collapse:collapse;font-size:13px;font-family:'JetBrains Mono',monospace}
+  thead th{position:sticky;top:0;background:#0a0a0a;border-bottom:1px solid #2a2a2a;padding:14px 10px;text-align:left;font-size:10.5px;letter-spacing:.18em;color:#7a7a7a;font-weight:500;text-transform:uppercase;cursor:pointer;user-select:none;white-space:nowrap}
+  thead th:hover{color:#f5b400}
+  thead th.num{text-align:right}
+  thead th .arr{display:inline-block;margin-left:4px;color:#f5b400}
+  tbody tr{border-bottom:1px solid #161616;transition:background .12s;cursor:pointer}
+  tbody tr:hover{background:#161616}
+  tbody td{padding:14px 10px;vertical-align:middle;border-bottom:1px solid #161616}
+  tbody td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .id{color:#7a7a7a;font-size:11px}
+  .name-cell{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:#e8e6df}
+  .sub{font-size:11px;color:#7a7a7a;margin-top:2px}
+  .pill{display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;font-family:'JetBrains Mono',monospace}
+  .pill.almond{background:rgba(245,180,0,.15);color:#f5b400}
+  .pill.peanut{background:rgba(255,91,62,.15);color:#ff8e7a}
+  .pill.cashew{background:rgba(255,225,140,.15);color:#ffe18c}
+  .pill.hazelnut{background:rgba(160,100,60,.15);color:#d09070}
+  .pill.walnut{background:rgba(120,90,60,.15);color:#b8a085}
+  .pill.pistachio{background:rgba(120,180,80,.15);color:#a8e08c}
+  .pill.sunflower{background:rgba(255,200,60,.15);color:#ffd060}
+  .bar{display:inline-block;height:6px;background:#2a2a2a;border-radius:3px;width:100px;position:relative;overflow:hidden}
+  .bar i{display:block;height:100%;background:#f5b400;border-radius:3px}
+  .bar.g i{background:#3ddc97}
+  .bar.r i{background:#ff5b3e}
+  .verdict-cell{max-width:280px;font-family:'Space Grotesk',sans-serif;font-size:12.5px;color:#b8b8b0;font-style:italic}
+  .verdict-cell strong{color:#f5b400;font-style:normal;font-weight:600}
+  .score{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+  .score.g{color:#3ddc97}
+  .score.y{color:#f5b400}
+  .score.r{color:#ff5b3e}
+  .foot{margin-top:32px;padding-top:18px;border-top:1px solid #2a2a2a;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7a7a7a;letter-spacing:.14em}
+  .drawer{position:fixed;top:0;right:-480px;width:480px;height:100vh;background:#0f0f0f;border-left:1px solid #2a2a2a;padding:32px;overflow-y:auto;transition:right .3s;z-index:50;font-family:'JetBrains Mono',monospace}
+  .drawer.open{right:0;box-shadow:-20px 0 60px rgba(0,0,0,.6)}
+  .drawer .close{position:absolute;top:20px;right:20px;font-size:24px;cursor:pointer;color:#7a7a7a;background:none;border:none;font-family:inherit}
+  .drawer h3{font-family:'Space Grotesk',sans-serif;font-size:22px;margin-bottom:4px;color:#f5b400;font-weight:700;letter-spacing:-.01em}
+  .drawer .id-line{font-size:11px;color:#7a7a7a;letter-spacing:.18em;margin-bottom:24px}
+  .drawer-section{margin-bottom:24px}
+  .drawer-section h4{font-size:10.5px;letter-spacing:.2em;color:#7a7a7a;margin-bottom:10px;font-weight:500}
+  .drawer-section p,.drawer-section li{font-family:'Space Grotesk',sans-serif;font-size:13.5px;line-height:1.55;color:#b8b8b0}
+  .drawer-section li{padding:6px 0;border-bottom:1px solid #161616;list-style:none;display:flex;justify-content:space-between}
+  .drawer-section li strong{color:#f5b400;font-weight:600}
+  .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .stat{background:#161616;padding:14px;border-radius:4px;border-left:2px solid #f5b400}
+  .stat .v{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:#f5b400;line-height:1}
+  .stat .l{font-size:10px;letter-spacing:.16em;color:#7a7a7a;margin-top:4px}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+  .overlay.show{opacity:1;pointer-events:auto}
+  @media (max-width:980px){
+    .verdict-cell{display:none}
+    thead th.verdict-h, tbody td.verdict-cell{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><span>SPREAD//</span>DOSSIER</div>
+    <div class="stamp"><strong>CLASSIFIED — INTERNAL</strong>NUTRITIONAL INTELLIGENCE BUREAU · VOL. IV · Q2 2026</div>
+  </header>
+
+  <div class="search">
+    <input id="q" placeholder="&gt; grep subjects… (e.g. 'almond', 'sugar', 'palm oil')" autocomplete="off">
+    <div class="legend">
+      <span><i></i>ACCEPTABLE</span>
+      <span><i class="g"></i>EXEMPLARY</span>
+      <span><i class="r"></i>FLAGGED</span>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th data-sort="id">ID <span class="arr">▼</span></th>
+        <th data-sort="brand">SUBJECT <span class="arr"></span></th>
+        <th data-sort="class">CLASS <span class="arr"></span></th>
+        <th data-sort="score" class="num">THREAT / SCORE <span class="arr"></span></th>
+        <th data-sort="protein" class="num">PROT (g) <span class="arr"></span></th>
+        <th data-sort="sugar" class="num">SUGAR (g) <span class="arr"></span></th>
+        <th data-sort="price" class="num">$ / OZ <span class="arr"></span></th>
+        <th data-sort="palm" class="num">PALM <span class="arr"></span></th>
+        <th class="verdict-h">FIELD VERDICT</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="foot">
+    <div>10 SUBJECTS IN DATABASE · LIVE FEED</div>
+    <div id="count">SHOWING 10 / 10</div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer"></div>
+
+<script>
+const data = [
+  {id:"NB-001", brand:"Santa Cruz", name:"Organic Creamy Almond", cls:"almond", score:4.6, cls2:"g",
+   protein:7, sugar:2, price:0.78, palm:"NO",
+   verdict:"<strong>VERIFIED CLEAN.</strong> Single-ingredient discipline observed. Recommended for the squeamish and the stoic alike.",
+   flavor:"Toasted almond, faint marzipan echo",
+   best:"Spoon, at midnight, no witnesses",
+   shelf:"6 months sealed / 3 months opened",
+   who:"The friend who reads labels and won't apologize for it"},
+  {id:"NB-002", brand:"Trader Joe's", name:"Crunchy PB (Unsalted)", cls:"peanut", score:4.8, cls2:"g",
+   protein:8, sugar:3, price:0.27, palm:"NO",
+   verdict:"<strong>FIELD STANDARD.</strong> Cheaper than therapy. Crunch is structural, not decorative.",
+   flavor:"Roasted nut, dry finish, polite salt note",
+   best:"On banana. On spoon. On regret.",
+   shelf:"1 year (the struggle is real)",
+   who:"Anyone who has ever made a peanut butter sandwich at 3am"},
+  {id:"NB-003", brand:"Justin's", name:"Classic Almond Butter", cls:"almond", score:3.9, cls2:"y",
+   protein:6, sugar:3, price:1.01, palm:"NO",
+   verdict:"<strong>Adequate. Aspirational packaging.</strong> Will not betray you. Will not surprise you.",
+   flavor:"Mild almond, faint vanilla",
+   best:"Hiking packets — the real innovation",
+   shelf:"9 months",
+   who:"The person who keeps snacks in their car 'just in case'"},
+  {id:"NB-004", brand:"Fix & Fogg", name:"Coffee & Maple PB", cls:"peanut", score:3.4, cls2:"y",
+   protein:7, sugar:5, price:1.13, palm:"NO",
+   verdict:"<strong>WAKEFULNESS DEPLOYED.</strong> Caffeine-adjacent. May compromise sleep architecture if consumed post-3pm.",
+   flavor:"Espresso, burnt caramel, faint nut",
+   best:"Morning toast, ideally on a Wednesday",
+   shelf:"9 months",
+   who:"The morning person everyone resents"},
+  {id:"NB-005", brand:"Nut + Zo", name:"Cashew Butter + Sea Salt", cls:"cashew", score:4.2, cls2:"g",
+   protein:5, sugar:2, price:0.94, palm:"NO",
+   verdict:"<strong>SILKY. CULINARY.</strong> Cashews have agreed to be butter. Rare cooperation.",
+   flavor:"Sweet cream, salt, faint vanilla",
+   best:"Stirred into oatmeal, swiped on apple",
+   shelf:"6 months",
+   who:"The dinner-party host who tells you what's in everything"},
+  {id:"NB-006", brand:"Hazelnut Heaven", name:"Choco Hazelnut Spread", cls:"hazelnut", score:2.1, cls2:"r",
+   protein:2, sugar:21, price:0.58, palm:"YES",
+   verdict:"<strong>FLAG: PALM OIL, 21g SUGAR.</strong> Frosting with a passport. Approve with eyes open.",
+   flavor:"Cocoa, hazelnut, sugar (lots)",
+   best:"On croissants, in small doses, in private",
+   shelf:"Indefinite — it's basically shelf-stable cake",
+   who:"The child inside every adult, unsupervised"},
+  {id:"NB-007", brand:"Georgia Grinders", name:"Pistachio Butter", cls:"pistachio", score:4.4, cls2:"g",
+   protein:6, sugar:2, price:1.25, palm:"NO",
+   verdict:"<strong>HOARD-GRADE.</strong> Green. Expensive. Worth every dollar of the fifteen.",
+   flavor:"Bright nut, sweet, almost floral",
+   best:"On good bread, in good light, with no urgency",
+   shelf:"6 months",
+   who:"The one who orders the special"},
+  {id:"NB-008", brand:"SunButter", name:"Organic Sunflower Butter", cls:"sunflower", score:3.7, cls2:"y",
+   protein:7, sugar:3, price:0.66, palm:"NO",
+   verdict:"<strong>ALLERGEN ALTERNATIVE.</strong> Serviceable. Stir, or face the consequences.",
+   flavor:"Roasted seed, slightly metallic",
+   best:"On anything, by anyone, anywhere nut-free",
+   shelf:"9 months",
+   who:"Schools, airlines, the anaphylaxis-aware"},
+  {id:"NB-009", brand:"365 by WF", name:"Walnut Butter", cls:"walnut", score:2.6, cls2:"r",
+   protein:5, sugar:1, price:1.09, palm:"NO",
+   verdict:"<strong>BITTER. TANNIC.</strong> Walnuts continue to resist butterhood. Note logged.",
+   flavor:"Forest floor, tannin, walnut",
+   best:"On dark bread with honey, if at all",
+   shelf:"6 months",
+   who:"The one who has tried every walnut"},
+  {id:"NB-010", brand:"Crazy Richard's", name:"100% Peanuts, Smooth", cls:"peanut", score:4.7, cls2:"g",
+   protein:8, sugar:1, price:0.55, palm:"NO",
+   verdict:"<strong>MINIMALIST MANIFESTO.</strong> One ingredient. Maximum discipline.",
+   flavor:"Pure roasted peanut, nothing else",
+   best:"On a spoon, in a quiet house",
+   shelf:"1 year",
+   who:"The recipe reader who brings their own bag of flour"}
+];
+
+const tbody = document.getElementById('tbody');
+const drawer = document.getElementById('drawer');
+const overlay = document.getElementById('overlay');
+let sortKey = 'id', sortDir = 1;
+
+function barHTML(val, max, cls=''){
+  const pct = Math.min(100, (val/max)*100);
+  return `<span class="bar ${cls}"><i style="width:${pct}%"></i></span>`;
+}
+
+// Search across structured fields + verdict. Bio blobs excluded because they over-match.
+// We DO want "palm" → finds the one palm-oil offender (flagged in verdict).
+function searchHaystack(d){
+  return [d.id, d.brand, d.name, d.cls, d.palm, d.flavor, d.best, d.who, d.verdict].join(' ').toLowerCase();
+}
+function render(){
+  const q = document.getElementById('q').value.toLowerCase();
+  let list = data.filter(d => searchHaystack(d).includes(q));
+  list.sort((a,b)=> (a[sortKey]>b[sortKey]?1:-1)*sortDir);
+  document.getElementById('count').textContent = `SHOWING ${list.length} / ${data.length}`;
+
+  tbody.innerHTML = list.map(d => `
+    <tr data-id="${d.id}">
+      <td class="id">${d.id}</td>
+      <td>
+        <div class="name-cell">${d.brand}</div>
+        <div class="sub">${d.name}</div>
+      </td>
+      <td><span class="pill ${d.cls}">${d.cls}</span></td>
+      <td class="num"><span class="score ${d.cls2}">${d.score.toFixed(1)}</span></td>
+      <td class="num">${d.protein}</td>
+      <td class="num">${barHTML(d.sugar,25,d.sugar>15?'r':d.sugar<3?'g':'')} <span style="margin-left:8px">${d.sugar}</span></td>
+      <td class="num">$${d.price.toFixed(2)}</td>
+      <td class="num" style="color:${d.palm==='YES'?'#ff5b3e':'#3ddc97'};font-weight:700">${d.palm}</td>
+      <td class="verdict-cell">${d.verdict}</td>
+    </tr>
+  `).join('');
+
+  tbody.querySelectorAll('tr').forEach(tr=>{
+    tr.addEventListener('click',()=>openDrawer(data.find(d=>d.id===tr.dataset.id)));
+  });
+
+  document.querySelectorAll('thead th[data-sort]').forEach(th=>{
+    const arr = th.querySelector('.arr');
+    arr.textContent = th.dataset.sort===sortKey ? (sortDir===1?'▼':'▲') : '';
+  });
+}
+
+function openDrawer(d){
+  drawer.innerHTML = `
+    <button class="close">×</button>
+    <h3>${d.brand}</h3>
+    <div class="id-line">${d.id} · ${d.cls.toUpperCase()} · CLASS ${d.cls2.toUpperCase()}</div>
+
+    <div class="stat-grid">
+      <div class="stat"><div class="v">${d.score.toFixed(1)}</div><div class="l">SCORE / 5.0</div></div>
+      <div class="stat"><div class="v">${d.protein}g</div><div class="l">PROTEIN</div></div>
+      <div class="stat"><div class="v">${d.sugar}g</div><div class="l">SUGAR</div></div>
+      <div class="stat"><div class="v">$${d.price.toFixed(2)}</div><div class="l">PER OUNCE</div></div>
+    </div>
+
+    <div class="drawer-section" style="margin-top:24px">
+      <h4>FIELD VERDICT</h4>
+      <p>${d.verdict}</p>
+    </div>
+
+    <div class="drawer-section">
+      <h4>SUBJECT PROFILE</h4>
+      <ul>
+        <li>Flavor signature <strong>${d.flavor}</strong></li>
+        <li>Best deployment <strong>${d.best}</strong></li>
+        <li>Shelf life <strong>${d.shelf}</strong></li>
+        <li>Typical user <strong>${d.who}</strong></li>
+        <li>Palm oil <strong>${d.palm}</strong></li>
+      </ul>
+    </div>
+  `;
+  drawer.classList.add('open');
+  overlay.classList.add('show');
+  drawer.querySelector('.close').onclick = closeDrawer;
+  overlay.onclick = closeDrawer;
+}
+
+function closeDrawer(){
+  drawer.classList.remove('open');
+  overlay.classList.remove('show');
+}
+
+document.getElementById('q').addEventListener('input',render);
+document.querySelectorAll('thead th[data-sort]').forEach(th=>{
+  th.addEventListener('click',()=>{
+    const k = th.dataset.sort;
+    if(sortKey===k) sortDir*=-1; else {sortKey=k;sortDir=1;}
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>

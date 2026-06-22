@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spreadr — Find the butter of your life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:linear-gradient(135deg,#ffe5d9 0%,#ffc8dd 50%,#bde0fe 100%);min-height:100vh;color:#1a1a2e;overflow:hidden;-webkit-font-smoothing:antialiased}
+  .app{max-width:440px;margin:0 auto;height:100vh;display:flex;flex-direction:column;padding:20px 16px;position:relative}
+  header{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 16px}
+  .brand{font-family:'Sora',sans-serif;font-weight:800;font-size:26px;background:linear-gradient(135deg,#ff4d6d,#ff8c42);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+  .brand::before{content:"💌";-webkit-text-fill-color:initial;font-size:24px}
+  .brand small{font-family:'DM Sans',sans-serif;font-weight:500;font-size:11px;color:#5a4f3c;letter-spacing:.14em;text-transform:uppercase;-webkit-text-fill-color:#5a4f3c}
+  .icon-btn{background:rgba(255,255,255,.6);border:none;width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+  .icon-btn:hover{transform:scale(1.08)}
+  .stack{flex:1;position:relative;margin:8px 0 16px}
+  .card{position:absolute;inset:0;background:#fff;border-radius:24px;box-shadow:0 20px 60px -20px rgba(0,0,0,.35);overflow:hidden;cursor:grab;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .3s;display:flex;flex-direction:column}
+  .card.dragging{transition:none;cursor:grabbing}
+  .card.swiped-right{transform:translate(150%,-30px) rotate(25deg)!important;opacity:0}
+  .card.swiped-left{transform:translate(-150%,-30px) rotate(-25deg)!important;opacity:0}
+  .photo{flex:1;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.55) 100%);position:relative;display:flex;align-items:flex-end;padding:24px;color:#fff;overflow:hidden}
+  .photo .emoji-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:200px;opacity:.35}
+  .photo .tag{position:absolute;top:16px;left:16px;background:rgba(255,255,255,.9);color:#ff4d6d;font-size:11px;font-weight:700;letter-spacing:.14em;padding:5px 11px;border-radius:99px;text-transform:uppercase}
+  .photo .score{position:absolute;top:16px;right:16px;background:rgba(0,0,0,.7);color:#fff;font-family:'Sora',sans-serif;font-weight:700;font-size:13px;padding:5px 11px;border-radius:99px;backdrop-filter:blur(4px)}
+  .photo .badge{position:absolute;bottom:110px;left:24px;background:rgba(255,255,255,.95);color:#1a1a2e;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px}
+  .info h2{font-family:'Sora',sans-serif;font-weight:700;font-size:30px;letter-spacing:-.02em;line-height:1.1;margin-bottom:4px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .info .brand{font-size:14px;font-weight:600;background:none;-webkit-text-fill-color:rgba(255,255,255,.85);letter-spacing:0;text-transform:none;font-family:'DM Sans',sans-serif;margin-bottom:8px}
+  .info .bio{font-size:13.5px;line-height:1.45;opacity:.95;max-width:90%;font-style:italic}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px 20px;border-top:1px solid #f0e8dc}
+  .stat{text-align:center}
+  .stat .v{font-family:'Sora',sans-serif;font-weight:700;font-size:16px;color:#1a1a2e;line-height:1}
+  .stat .v.green{color:#06d6a0}
+  .stat .v.red{color:#ef476f}
+  .stat .l{font-size:10px;color:#8a7e64;letter-spacing:.14em;text-transform:uppercase;margin-top:4px;font-weight:600}
+  .actions{display:flex;justify-content:center;gap:18px;padding:4px 0}
+  .action{width:62px;height:62px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 8px 24px -8px rgba(0,0,0,.3);transition:transform .15s;background:#fff}
+  .action:hover{transform:scale(1.12)}
+  .action:active{transform:scale(.95)}
+  .action.pass{color:#ef476f}
+  .action.info{width:48px;height:48px;font-size:20px;color:#5a4f3c}
+  .action.love{width:74px;height:74px;font-size:30px;color:#ff4d6d;background:linear-gradient(135deg,#fff,#ffe5e9)}
+  .stamp{position:absolute;top:50%;transform:translateY(-50%) rotate(-15deg);font-family:'Sora',sans-serif;font-weight:800;font-size:64px;letter-spacing:.04em;padding:10px 24px;border:5px solid;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;text-transform:uppercase}
+  .stamp.like{right:24px;color:#06d6a0;border-color:#06d6a0}
+  .stamp.nope{left:24px;color:#ef476f;border-color:#ef476f;transform:translateY(-50%) rotate(15deg)}
+  .card.show-like .stamp.like{opacity:.9}
+  .card.show-nope .stamp.nope{opacity:.9}
+  .counter{text-align:center;font-size:12px;color:#5a4f3c;letter-spacing:.1em;padding:8px 0 0;font-weight:600}
+  .counter span{color:#ff4d6d;font-weight:700}
+  .matches{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .matches.show{display:flex;animation:popIn .3s ease}
+  @keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+  .modal{background:#fff;border-radius:24px;padding:32px 28px;max-width:380px;width:100%;max-height:80vh;overflow-y:auto;text-align:center}
+  .modal h2{font-family:'Sora',sans-serif;font-weight:800;font-size:28px;margin-bottom:8px;color:#1a1a2e}
+  .modal p{color:#5a4f3c;font-size:14px;margin-bottom:20px}
+  .match-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;text-align:left}
+  .match-item{display:flex;align-items:center;gap:14px;padding:12px;background:#fff5f0;border-radius:12px}
+  .match-item .emoji{font-size:32px}
+  .match-item .info{flex:1}
+  .match-item .info strong{font-family:'Sora',sans-serif;font-weight:700;font-size:14px;display:block;color:#1a1a2e}
+  .match-item .info span{font-size:12px;color:#8a7e64}
+  .match-item .score{font-family:'Sora',sans-serif;font-weight:700;color:#06d6a0;font-size:18px}
+  .cta{background:linear-gradient(135deg,#ff4d6d,#ff8c42);color:#fff;border:none;padding:14px 28px;border-radius:99px;font-family:'Sora',sans-serif;font-weight:700;font-size:15px;cursor:pointer;width:100%}
+  .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px}
+  .empty .big{font-size:80px;margin-bottom:12px}
+  .empty h3{font-family:'Sora',sans-serif;font-weight:700;font-size:22px;margin-bottom:8px;color:#1a1a2e}
+  .empty p{color:#5a4f3c;font-size:14px;max-width:280px;margin-bottom:20px}
+  .empty button{background:linear-gradient(135deg,#ff4d6d,#ff8c42);color:#fff;border:none;padding:12px 24px;border-radius:99px;font-family:'Sora',sans-serif;font-weight:700;font-size:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">Spreadr<small>find the one</small></div>
+    <button class="icon-btn" id="matches-btn" title="Your matches">⭐</button>
+  </header>
+
+  <div class="stack" id="stack"></div>
+
+  <div class="actions">
+    <button class="action pass" id="pass-btn" title="Pass">✕</button>
+    <button class="action info" id="info-btn" title="More info">i</button>
+    <button class="action love" id="love-btn" title="Add to pantry">♥</button>
+  </div>
+
+  <div class="counter">You've liked <span id="like-count">0</span> jars · <span id="left-count">10</span> remaining</div>
+</div>
+
+<div class="matches" id="matches-modal">
+  <div class="modal">
+    <h2>It's a match! 🥜</h2>
+    <p>These jars are waiting in your pantry:</p>
+    <div class="match-list" id="match-list"></div>
+    <button class="cta" id="close-matches">Take me shopping</button>
+  </div>
+</div>
+
+<script>
+const spreads = [
+  {brand:"Santa Cruz", name:"Creamy Almond", flavor:"Almond", emoji:"🌰", score:4.6,
+   tag:"Clean Ingredients", badge:"Editor's Pick",
+   protein:7, sugar:2, price:"$9.99",
+   bio:"\"Looking for someone who respects palm-oil-free living. Will serenade your toast. Minimal drama, maximum spread.\""},
+  {brand:"Trader Joe's", name:"Crunchy PB", flavor:"Peanut", emoji:"🥜", score:4.8,
+   tag:"Budget Babe", badge:"Hall of Fame",
+   protein:8, sugar:3, price:"$3.49",
+   bio:"\"Cheap, reliable, will never ghost you at 2am. Looking for a banana, maybe a spoon. Open to long-term commitment.\""},
+  {brand:"Justin's", name:"Classic Almond", flavor:"Almond", emoji:"🌰", score:3.9,
+   tag:"Aspirational", badge:"",
+   protein:6, sugar:3, price:"$12.99",
+   bio:"\"I come in cute squeeze packets for your hiking dates. Bringing almond energy and a hiking backpack.\""},
+  {brand:"Fix & Fogg", name:"Coffee & Maple PB", flavor:"Peanut", emoji:"☕", score:3.4,
+   tag:"Has a Personality", badge:"",
+   protein:7, sugar:5, price:"$14.50",
+   bio:"\"I contain caffeine and am 30% dessert. Swipe right if your love language is 'making brunch.'\""},
+  {brand:"Nut + Zo", name:"Cashew + Sea Salt", flavor:"Cashew", emoji:"🥥", score:4.2,
+   tag:"Fancy Date", badge:"",
+   protein:5, sugar:2, price:"$11.99",
+   bio:"\"Silky. Sophisticated. The kind of butter that asks about your childhood. Will outlast your New Year's resolutions.\""},
+  {brand:"Hazelnut Heaven", name:"Choco Spread", flavor:"Hazelnut", emoji:"🍫", score:2.1,
+   tag:"Red Flag 🚩", badge:"Hall of Shame",
+   protein:2, sugar:21, price:"$7.49",
+   bio:"\"I'm basically frosting with a marketing degree. 21g of sugar per serving. Looking for someone who won't count.\""},
+  {brand:"Georgia Grinders", name:"Pistachio Butter", flavor:"Pistachio", emoji:"💚", score:4.4,
+   tag:"Luxury", badge:"",
+   protein:6, sugar:2, price:"$15.99",
+   bio:"\"I'm $15.99 and I'm worth it. Looking for someone who understands that small jars of green are a lifestyle, not a snack.\""},
+  {brand:"SunButter", name:"Organic Sunflower", flavor:"Sunflower", emoji:"🌻", score:3.7,
+   tag:"Allergen-Friendly", badge:"Nut-Free",
+   protein:7, sugar:3, price:"$8.49",
+   bio:"\"I'm the designated driver of nut butters. I show up to nut-free events. I don't separate easily, but I try.\""},
+  {brand:"365 by WF", name:"Walnut Butter", flavor:"Walnut", emoji:"🌳", score:2.6,
+   tag:"Acquired Taste", badge:"",
+   protein:5, sugar:1, price:"$13.99",
+   bio:"\"I taste like a forest smells. My ideal match knows what tannin means. Patient. Philosophical. A little bitter.\""},
+  {brand:"Crazy Richard's", name:"100% Peanuts", flavor:"Peanut", emoji:"🥜", score:4.7,
+   tag:"Cleanest Label", badge:"",
+   protein:8, sugar:1, price:"$6.99",
+   bio:"\"One ingredient: peanuts. That's it. Looking for someone who reads labels and isn't here for drama.\""}
+];
+
+let idx = 0;
+const liked = [];
+const stack = document.getElementById('stack');
+
+function renderCard(s){
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="photo">
+      <div class="emoji-bg">${s.emoji}</div>
+      <div class="tag">${s.tag}</div>
+      <div class="score">★ ${s.score.toFixed(1)}</div>
+      ${s.badge ? `<div class="badge">${s.badge}</div>` : ''}
+      <div class="info">
+        <div class="brand">${s.brand}</div>
+        <h2>${s.name}, ${s.score >= 4.5 ? '29' : s.score >= 4 ? '24' : '21'}</h2>
+        <div class="bio">${s.bio}</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v green">${s.protein}g</div><div class="l">Protein</div></div>
+      <div class="stat"><div class="v ${s.sugar>15?'red':''}">${s.sugar}g</div><div class="l">Sugar</div></div>
+      <div class="stat"><div class="v">${s.price}</div><div class="l">Price</div></div>
+    </div>
+    <div class="stamp like">Like</div>
+    <div class="stamp nope">Nope</div>
+  `;
+  card.style.background = `linear-gradient(180deg, ${pickColor(s.flavor)} 0%, #fff 60%)`;
+  attachDrag(card);
+  return card;
+}
+
+function pickColor(f){
+  return {
+    Almond:'#fff4e0',
+    Peanut:'#ffe8d0',
+    Cashew:'#fff8e0',
+    Hazelnut:'#f0d8b8',
+    Pistachio:'#d8f0c8',
+    Sunflower:'#fff0c0',
+    Walnut:'#e0d0b8'
+  }[f] || '#fff4e0';
+}
+
+function attachDrag(card){
+  let startX=0,startY=0,dx=0,dy=0,dragging=false;
+  const onStart = (x,y)=>{startX=x;startY=y;dragging=true;card.classList.add('dragging')};
+  const onMove = (x,y)=>{
+    if(!dragging) return;
+    dx=x-startX; dy=y-startY;
+    const rot = dx/15;
+    card.style.transform = `translate(${dx}px,${dy}px) rotate(${rot}deg)`;
+    if(dx>40) card.classList.add('show-like');
+    else card.classList.remove('show-like');
+    if(dx<-40) card.classList.add('show-nope');
+    else card.classList.remove('show-nope');
+  };
+  const onEnd = ()=>{
+    if(!dragging) return;
+    dragging=false; card.classList.remove('dragging');
+    card.classList.remove('show-like','show-nope');
+    if(dx>100) decide('right');
+    else if(dx<-100) decide('left');
+    else card.style.transform='';
+  };
+  card.addEventListener('mousedown',e=>onStart(e.clientX,e.clientY));
+  card.addEventListener('mousemove',e=>onMove(e.clientX,e.clientY));
+  document.addEventListener('mouseup',onEnd);
+  card.addEventListener('touchstart',e=>onStart(e.touches[0].clientX,e.touches[0].clientY));
+  card.addEventListener('touchmove',e=>onMove(e.touches[0].clientX,e.touches[0].clientY));
+  card.addEventListener('touchend',onEnd);
+}
+
+function decide(dir){
+  const card = stack.querySelector('.card:last-child');
+  if(!card) return;
+  const s = spreads[idx];
+  if(dir==='right'){
+    card.classList.add('swiped-right');
+    liked.push(s);
+  } else {
+    card.classList.add('swiped-left');
+  }
+  idx++;
+  setTimeout(renderNext, 350);
+  updateCounters();
+  if(idx >= spreads.length) setTimeout(showMatches, 700);
+}
+
+function renderNext(){
+  stack.innerHTML = '';
+  if(idx >= spreads.length) return;
+  // Show 2 cards stacked for visual depth
+  const next = spreads.slice(idx, idx+2).reverse();
+  next.forEach((s, i)=>{
+    const c = renderCard(s);
+    c.style.zIndex = i===0 ? 10 : 1;
+    c.style.transform = i===0 ? 'scale(1)' : `scale(${0.95 - i*0.04}) translateY(${i*8}px)`;
+    c.style.opacity = i===0 ? 1 : 0.6;
+    stack.appendChild(c);
+  });
+}
+
+function updateCounters(){
+  document.getElementById('like-count').textContent = liked.length;
+  document.getElementById('left-count').textContent = Math.max(0, spreads.length - idx);
+}
+
+function showMatches(){
+  if(liked.length === 0){
+    alert("You didn't like anything? The pantry is judging you.");
+    reset();
+    return;
+  }
+  const list = document.getElementById('match-list');
+  list.innerHTML = liked.map(l=>`
+    <div class="match-item">
+      <div class="emoji">${l.emoji}</div>
+      <div class="info">
+        <strong>${l.brand} ${l.name}</strong>
+        <span>${l.flavor} · ${l.protein}g protein · ${l.price}</span>
+      </div>
+      <div class="score">${l.score.toFixed(1)}</div>
+    </div>
+  `).join('');
+  document.getElementById('matches-modal').classList.add('show');
+}
+
+function reset(){
+  idx = 0; liked.length = 0;
+  updateCounters();
+  renderNext();
+}
+
+document.getElementById('pass-btn').addEventListener('click',()=>decide('left'));
+document.getElementById('love-btn').addEventListener('click',()=>decide('right'));
+document.getElementById('info-btn').addEventListener('click',()=>{
+  const s = spreads[idx];
+  if(!s) return;
+  alert(`${s.brand} — ${s.name}\n\n${s.bio}\n\nProtein: ${s.protein}g | Sugar: ${s.sugar}g | Price: ${s.price}`);
+});
+document.getElementById('matches-btn').addEventListener('click',()=>{
+  if(liked.length === 0) alert('Like some jars first! Try the heart button.');
+  else showMatches();
+});
+document.getElementById('close-matches').addEventListener('click',()=>{
+  document.getElementById('matches-modal').classList.remove('show');
+  reset();
+});
+
+renderNext();
+updateCounters();
+</script>
+</body>
+</html>
